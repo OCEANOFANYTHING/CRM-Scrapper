@@ -3,3 +3,35 @@
 2. save the extracted text content into an organized json file with appropriate key-value pairs. ✅
 3. calculate the time taken to perform the scrapping and saving operations for a single lead. ✅
 4. implement next steps to automate the scrapping process for multiple leads. there is a 5 second delay between each lead scrapping. ✅
+5. fix the following error: ✅
+```shell
+Lead 5 completed in 10.47s (Scrape: 10.47s, Parse: 0.00s)
+Traceback (most recent call last):
+  File "G:\Freelancing\Software\CRM Scrapper\main.py", line 437, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\beast\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\beast\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\beast\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "G:\Freelancing\Software\CRM Scrapper\main.py", line 398, in main
+    all_leads_data = await scrape_multiple_leads(url, num_leads=NUM_LEADS, delay_seconds=DELAY_SECONDS)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Freelancing\Software\CRM Scrapper\main.py", line 377, in scrape_multiple_leads
+    await p.__aexit__(None, None, None)
+          ^^^^^^^^^^^
+AttributeError: 'Playwright' object has no attribute '__aexit__'. Did you mean: '__init__'?
+Exception ignored in: <function BaseSubprocessTransport.__del__ at 0x000002B255427880>
+Traceback (most recent call last):
+  File "C:\Users\beast\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_subprocess.py", line 130, in __del__
+  File "C:\Users\beast\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_subprocess.py", line 107, in close
+  File "C:\Users\beast\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 109, in close
+  File "C:\Users\beast\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 833, in call_soon
+  File "C:\Users\beast\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 556, in _check_closed
+RuntimeError: Event loop is closed
+```
