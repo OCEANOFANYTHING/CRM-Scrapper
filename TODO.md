@@ -35,3 +35,4 @@ Traceback (most recent call last):
   File "C:\Users\beast\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 556, in _check_closed
 RuntimeError: Event loop is closed
 ```
+6. why we need the `scraped_content.txt` file when we are already saving the extracted data into a json file? can we skip creating that text file altogether?
