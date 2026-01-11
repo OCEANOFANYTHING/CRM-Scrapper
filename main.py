@@ -374,7 +374,7 @@ async def scrape_multiple_leads(url, num_leads=5, delay_seconds=5):
         if browser:
             await browser.close()
         if p:
-            await p.__aexit__(None, None, None)
+            await p.stop()
     
     return all_leads_data
 
