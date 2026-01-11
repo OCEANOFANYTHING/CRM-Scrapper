@@ -1,38 +1,199 @@
-{
-  "account_information": {
-    "account_name": "Lisa Holmes",
-    "record_type": "Business"
+[
+  {
+    "account_information": {
+      "account_name": "Anne",
+      "record_type": "Business"
+    },
+    "contact_information": {
+      "business_phone": "(494)749-8528",
+      "mobile_phone": "(522)_988-6679",
+      "contact_phone": "(522)_988-6679"
+    },
+    "business_details": {
+      "industry": "Home Services"
+    },
+    "opportunity_details": {
+      "most_recent_closed_lost_date": "12/10/2025",
+      "last_rep": "Rodriguez"
+    },
+    "financial_information": {
+      "monthly_gross_sales": "$57,872",
+      "annual_gross_sales": "$212,704"
+    },
+    "location_information": {
+      "state": "Michigan",
+      "local_time": "7.58 AM EST",
+      "timezone": "Eastern Standard Time"
+    },
+    "ui_actions": [
+      "Send Text",
+      "Send Email",
+      "Send Form",
+      "Create Opportunity",
+      "Report Dnc",
+      "Report Duplicate",
+      "Back To List",
+      "Next Record"
+    ],
+    "lead_number": 1,
+    "scrape_timestamp": "2026-01-11 20:05:47"
   },
-  "contact_information": {
-    "business_phone": "(141)-521-8098",
-    "mobile_phone": "(552).412-8092",
-    "contact_phone": "(552).412-8092"
+  {
+    "account_information": {
+      "account_name": "Anne",
+      "record_type": "Business"
+    },
+    "contact_information": {
+      "business_phone": "(494)749-8528",
+      "mobile_phone": "(522)_988-6679",
+      "contact_phone": "(522)_988-6679"
+    },
+    "business_details": {
+      "industry": "Home Services"
+    },
+    "opportunity_details": {
+      "most_recent_closed_lost_date": "12/10/2025",
+      "last_rep": "Rodriguez"
+    },
+    "financial_information": {
+      "monthly_gross_sales": "$57,872",
+      "annual_gross_sales": "$212,704"
+    },
+    "location_information": {
+      "state": "Michigan",
+      "local_time": "7.58 AM EST",
+      "timezone": "Eastern Standard Time"
+    },
+    "ui_actions": [
+      "Send Text",
+      "Send Email",
+      "Send Form",
+      "Create Opportunity",
+      "Report Dnc",
+      "Report Duplicate",
+      "Back To List",
+      "Next Record"
+    ],
+    "lead_number": 2,
+    "scrape_timestamp": "2026-01-11 20:06:04"
   },
-  "business_details": {
-    "industry": "Finance"
+  {
+    "account_information": {
+      "account_name": "Curtis Woods",
+      "record_type": "Business"
+    },
+    "contact_information": {
+      "business_phone": "(546) 577-8578",
+      "mobile_phone": "(200).245-5730",
+      "contact_phone": "(200).245-5730"
+    },
+    "business_details": {
+      "industry": "Healthcare"
+    },
+    "opportunity_details": {
+      "most_recent_closed_lost_date": "04/05/2025",
+      "last_rep": "Smith",
+      "loss_reason": "Price too high"
+    },
+    "financial_information": {
+      "monthly_gross_sales": "$24,298",
+      "annual_gross_sales": "$239,849"
+    },
+    "location_information": {
+      "state": "Illinois",
+      "local_time": "2.28AM CST",
+      "timezone": "Central Standard Time"
+    },
+    "ui_actions": [
+      "Send Text",
+      "Send Email",
+      "Send Form",
+      "Create Opportunity",
+      "Report Dnc",
+      "Report Duplicate",
+      "Back To List",
+      "Next Record"
+    ],
+    "lead_number": 3,
+    "scrape_timestamp": "2026-01-11 20:06:20"
   },
-  "opportunity_details": {
-    "most_recent_closed_lost_date": "09/09/2025",
-    "last_rep": "Jones",
-    "loss_reason": "No response"
+  {
+    "account_information": {
+      "account_name": "Tommy Mitchell",
+      "record_type": "Business"
+    },
+    "contact_information": {
+      "mobile_phone": "(523)-503-5545",
+      "contact_phone": "(523)-503-5545"
+    },
+    "business_details": {
+      "industry": "Home Services"
+    },
+    "opportunity_details": {
+      "most_recent_closed_lost_date": "12/10/2025",
+      "last_rep": "Brown",
+      "loss_reason": "Company closed"
+    },
+    "financial_information": {
+      "monthly_gross_sales": "$40,967",
+      "annual_gross_sales": "$374,681"
+    },
+    "location_information": {
+      "state": "California",
+      "local_time": "6.35 AM PST",
+      "timezone": "Pacific Standard Time"
+    },
+    "ui_actions": [
+      "Send Text",
+      "Send Email",
+      "Send Form",
+      "Create Opportunity",
+      "Report Dnc",
+      "Report Duplicate",
+      "Back To List",
+      "Next Record"
+    ],
+    "lead_number": 4,
+    "scrape_timestamp": "2026-01-11 20:06:36"
   },
-  "financial_information": {
-    "monthly_gross_sales": "$21,644",
-    "annual_gross_sales": "$762,985"
-  },
-  "location_information": {
-    "state": "Oregon",
-    "local_time": "2.04 PM PST",
-    "timezone": "Pacific Standard Time"
-  },
-  "ui_actions": [
-    "Send Text",
-    "Send Email",
-    "Send Form",
-    "Create Opportunity",
-    "Report Dnc",
-    "Report Duplicate",
-    "Back To List",
-    "Next Record"
-  ]
-}
+  {
+    "account_information": {
+      "account_name": "Derek Little",
+      "record_type": "Business"
+    },
+    "contact_information": {
+      "business_phone": "(209).494-3282",
+      "mobile_phone": "(509).244-7409",
+      "contact_phone": "(509).244-7409"
+    },
+    "business_details": {
+      "industry": "Real Estate"
+    },
+    "opportunity_details": {
+      "most_recent_closed_lost_date": "07/14/2025",
+      "last_rep": "Jones",
+      "loss_reason": "Budget constraints"
+    },
+    "financial_information": {
+      "monthly_gross_sales": "$31,400",
+      "annual_gross_sales": "$822,507"
+    },
+    "location_information": {
+      "state": "California",
+      "local_time": "7.50 PM PST",
+      "timezone": "Pacific Standard Time"
+    },
+    "ui_actions": [
+      "Send Text",
+      "Send Email",
+      "Send Form",
+      "Create Opportunity",
+      "Report Dnc",
+      "Report Duplicate",
+      "Back To List",
+      "Next Record"
+    ],
+    "lead_number": 5,
+    "scrape_timestamp": "2026-01-11 20:06:52"
+  }
+]
