@@ -1,0 +1,38 @@
+{
+  "account_information": {
+    "account_name": "Lisa Holmes",
+    "record_type": "Business"
+  },
+  "contact_information": {
+    "business_phone": "(141)-521-8098",
+    "mobile_phone": "(552).412-8092",
+    "contact_phone": "(552).412-8092"
+  },
+  "business_details": {
+    "industry": "Finance"
+  },
+  "opportunity_details": {
+    "most_recent_closed_lost_date": "09/09/2025",
+    "last_rep": "Jones",
+    "loss_reason": "No response"
+  },
+  "financial_information": {
+    "monthly_gross_sales": "$21,644",
+    "annual_gross_sales": "$762,985"
+  },
+  "location_information": {
+    "state": "Oregon",
+    "local_time": "2.04 PM PST",
+    "timezone": "Pacific Standard Time"
+  },
+  "ui_actions": [
+    "Send Text",
+    "Send Email",
+    "Send Form",
+    "Create Opportunity",
+    "Report Dnc",
+    "Report Duplicate",
+    "Back To List",
+    "Next Record"
+  ]
+}
