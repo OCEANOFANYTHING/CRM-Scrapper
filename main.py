@@ -7,8 +7,9 @@ import numpy as np
 import json
 import re
 import time
+import configparser
 
-async def scrape_with_ocr(url, page=None, browser=None, reader=None, is_first_load=True):
+async def scrape_with_ocr(url, page=None, browser=None, reader=None, is_first_load=True, gpu_enabled=True):
     """
     Scrape a webpage using OCR technology to extract all text content.
     
@@ -51,7 +52,7 @@ async def scrape_with_ocr(url, page=None, browser=None, reader=None, is_first_lo
     # Initialize EasyOCR reader only once
     if reader is None:
         print("Initializing OCR reader (this may take a moment on first run)...")
-        reader = easyocr.Reader(['en'], gpu=True)
+        reader = easyocr.Reader(['en'], gpu=gpu_enabled)
     
     # Extract text using OCR
     print("Extracting text from image...")
@@ -302,7 +303,7 @@ async def click_next_record(page):
         print(f"Error navigating to next record: {e}")
         return False
 
-async def scrape_multiple_leads(url, num_leads=5, delay_seconds=5):
+async def scrape_multiple_leads(url, num_leads=5, delay_seconds=5, gpu_enabled=True):
     """
     Scrape multiple leads with a delay between each scrape.
     
@@ -341,7 +342,7 @@ async def scrape_multiple_leads(url, num_leads=5, delay_seconds=5):
             # Scrape current lead
             scraping_start = time.time()
             text_content, page, browser, reader = await scrape_with_ocr(
-                url, page=page, browser=browser, reader=reader, is_first_load=(lead_num == 1)
+                url, page=page, browser=browser, reader=reader, is_first_load=(lead_num == 1), gpu_enabled=gpu_enabled
             )
             scraping_time = time.time() - scraping_start
             
@@ -379,27 +380,31 @@ async def scrape_multiple_leads(url, num_leads=5, delay_seconds=5):
     return all_leads_data
 
 async def main():
-    url = "https://oceanofanything.github.io/SalesCRM/"
+    # Load configuration
+    config = configparser.ConfigParser()
+    config.read('config.cfg')
+    
+    url = config['SCRAPER']['url']
+    num_leads = int(config['SCRAPER']['num_leads'])
+    delay_seconds = int(config['SCRAPER']['delay_seconds'])
+    output_json_file = config['SCRAPER']['output_json_file']
+    gpu_enabled = config['SCRAPER'].getboolean('gpu_enabled')
     
     print("Starting OCR-based web scraping...")
     print("=" * 60)
     
     # Configuration
-    NUM_LEADS = 5  # Number of leads to scrape
-    DELAY_SECONDS = 5  # Delay between each lead
-    
-    print(f"Configuration: Scraping {NUM_LEADS} leads with {DELAY_SECONDS}s delay between each")
+    print(f"Configuration: Scraping {num_leads} leads with {delay_seconds}s delay between each")
     print("=" * 60)
     
     # Start overall timer
     overall_start_time = time.time()
     
     # Scrape multiple leads
-    all_leads_data = await scrape_multiple_leads(url, num_leads=NUM_LEADS, delay_seconds=DELAY_SECONDS)
+    all_leads_data = await scrape_multiple_leads(url, num_leads=num_leads, delay_seconds=delay_seconds, gpu_enabled=gpu_enabled)
     
     # Save all leads to JSON file
     saving_start_time = time.time()
-    output_json_file = "scraped_data.json"
     with open(output_json_file, "w", encoding="utf-8") as f:
         json.dump(all_leads_data, f, indent=2, ensure_ascii=False)
     saving_duration = time.time() - saving_start_time
@@ -420,8 +425,8 @@ async def main():
     print(f"Total Time:           {total_duration:.2f} seconds")
     print(f"Saving Time:          {saving_duration:.4f} seconds")
     print(f"Average per Lead:     {total_duration/len(all_leads_data):.2f} seconds")
-    print(f"Delay Time (total):   {DELAY_SECONDS * (len(all_leads_data) - 1)} seconds")
-    print(f"Active Scraping Time: {total_duration - (DELAY_SECONDS * (len(all_leads_data) - 1)):.2f} seconds")
+    print(f"Delay Time (total):   {delay_seconds * (len(all_leads_data) - 1)} seconds")
+    print(f"Active Scraping Time: {total_duration - (delay_seconds * (len(all_leads_data) - 1)):.2f} seconds")
     print("=" * 60)
     
     print("\n" + "=" * 60)
