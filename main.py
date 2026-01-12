@@ -32,7 +32,7 @@ async def scrape_with_ocr(url, page=None, browser=None, reader=None, is_first_lo
         
         # Navigate to the URL only on first load
         print(f"Navigating to {url}...")
-        await page.goto(url, wait_until="networkidle")
+        await page.goto(url, wait_until="load")
     
     # Wait for page to fully load
     await page.wait_for_timeout(2000)
@@ -51,7 +51,7 @@ async def scrape_with_ocr(url, page=None, browser=None, reader=None, is_first_lo
     # Initialize EasyOCR reader only once
     if reader is None:
         print("Initializing OCR reader (this may take a moment on first run)...")
-        reader = easyocr.Reader(['en'], gpu=False)
+        reader = easyocr.Reader(['en'], gpu=True)
     
     # Extract text using OCR
     print("Extracting text from image...")
@@ -328,7 +328,7 @@ async def scrape_multiple_leads(url, num_leads=5, delay_seconds=5):
         
         # Navigate to initial URL
         print(f"Navigating to {url}...")
-        await page.goto(url, wait_until="networkidle")
+        await page.goto(url, wait_until="load")
         await page.wait_for_timeout(2000)
         
         for lead_num in range(1, num_leads + 1):
