@@ -1,30 +1,30 @@
 [
   {
     "account_information": {
-      "account_name": "Tim Griffin",
+      "account_name": "Tommy Bryant",
       "record_type": "Business"
     },
     "contact_information": {
-      "business_phone": "(879)433-9367",
-      "mobile_phone": "(488)-932-2737",
-      "contact_phone": "(488)-932-2737"
+      "business_phone": "(848)-919-9648",
+      "mobile_phone": "(228) 365-9724",
+      "contact_phone": "(228) 365-9724"
     },
     "business_details": {
-      "industry": "Consulting"
+      "industry": "Technology"
     },
     "opportunity_details": {
-      "most_recent_closed_lost_date": "06/15/2025",
+      "most_recent_closed_lost_date": "11/16/2025",
       "last_rep": "Williams",
-      "loss_reason": "Not interested"
+      "loss_reason": "Decision postponed"
     },
     "financial_information": {
-      "monthly_gross_sales": "$9,777",
-      "annual_gross_sales": "$808,212"
+      "monthly_gross_sales": "$76,034",
+      "annual_gross_sales": "$549,696"
     },
     "location_information": {
-      "state": "Arizona",
-      "local_time": "11.21 AM MST",
-      "timezone": "Mountain Standard Time"
+      "state": "Oregon",
+      "local_time": "2.18 AM PST",
+      "timezone": "Pacific Standard Time"
     },
     "ui_actions": [
       "Send Text",
@@ -37,34 +37,34 @@
       "Next Record"
     ],
     "lead_number": 1,
-    "scrape_timestamp": "2026-01-11 21:38:51"
+    "scrape_timestamp": "2026-01-12 14:05:39"
   },
   {
     "account_information": {
-      "account_name": "Tim Griffin",
+      "account_name": "Tommy Bryant",
       "record_type": "Business"
     },
     "contact_information": {
-      "business_phone": "(879)433-9367",
-      "mobile_phone": "(488)-932-2737",
-      "contact_phone": "(488)-932-2737"
+      "business_phone": "(848)-919-9648",
+      "mobile_phone": "(228) 365-9724",
+      "contact_phone": "(228) 365-9724"
     },
     "business_details": {
-      "industry": "Consulting"
+      "industry": "Technology"
     },
     "opportunity_details": {
-      "most_recent_closed_lost_date": "06/15/2025",
+      "most_recent_closed_lost_date": "11/16/2025",
       "last_rep": "Williams",
-      "loss_reason": "Not interested"
+      "loss_reason": "Decision postponed"
     },
     "financial_information": {
-      "monthly_gross_sales": "$9,777",
-      "annual_gross_sales": "$808,212"
+      "monthly_gross_sales": "$76,034",
+      "annual_gross_sales": "$549,696"
     },
     "location_information": {
-      "state": "Arizona",
-      "local_time": "11.21 AM MST",
-      "timezone": "Mountain Standard Time"
+      "state": "Oregon",
+      "local_time": "2.18 AM PST",
+      "timezone": "Pacific Standard Time"
     },
     "ui_actions": [
       "Send Text",
@@ -77,33 +77,33 @@
       "Next Record"
     ],
     "lead_number": 2,
-    "scrape_timestamp": "2026-01-11 21:39:06"
+    "scrape_timestamp": "2026-01-12 14:05:55"
   },
   {
     "account_information": {
-      "account_name": "Rose Andrews",
+      "account_name": "Reginald Washington",
       "record_type": "Business"
     },
     "contact_information": {
-      "business_phone": "(116) 190-1078",
-      "mobile_phone": "(993).278-3733",
-      "contact_phone": "(993).278-3733"
+      "business_phone": "(3887",
+      "mobile_phone": "(105)_146-7297",
+      "contact_phone": "(105)_146-7297"
     },
     "business_details": {
-      "industry": "Plumbing"
+      "industry": "HVAC"
     },
     "opportunity_details": {
-      "most_recent_closed_lost_date": "02/27/2025",
-      "last_rep": "Williams",
+      "most_recent_closed_lost_date": "12/17/2025",
+      "last_rep": "Taylor",
       "loss_reason": "Timing not right"
     },
     "financial_information": {
-      "monthly_gross_sales": "$15,334",
-      "annual_gross_sales": "$271,928"
+      "monthly_gross_sales": "$19,721",
+      "annual_gross_sales": "$759,513"
     },
     "location_information": {
       "state": "Oregon",
-      "local_time": "8.17 PM PST",
+      "local_time": "2.42 PM PST",
       "timezone": "Pacific Standard Time"
     },
     "ui_actions": [
@@ -117,70 +117,32 @@
       "Next Record"
     ],
     "lead_number": 3,
-    "scrape_timestamp": "2026-01-11 21:39:22"
+    "scrape_timestamp": "2026-01-12 14:06:10"
   },
   {
     "account_information": {
-      "account_name": "Nellie Clark",
+      "account_name": "Andrea Simpson",
       "record_type": "Business"
     },
     "contact_information": {
-      "mobile_phone": "(327)_127-6776",
-      "contact_phone": "(327)_127-6776"
+      "mobile_phone": "(434).123-5105",
+      "contact_phone": "(434).123-5105"
     },
     "business_details": {
-      "industry": "Retail"
+      "industry": "Legal"
     },
     "opportunity_details": {
-      "most_recent_closed_lost_date": "07/24/2025",
-      "last_rep": "Williams"
+      "most_recent_closed_lost_date": "10/14/2025",
+      "last_rep": "Davis",
+      "loss_reason": "Price too high"
     },
     "financial_information": {
-      "monthly_gross_sales": "$10,690",
-      "annual_gross_sales": "$787,467"
-    },
-    "location_information": {
-      "state": "Ohio",
-      "local_time": "4.10 PM EST",
-      "timezone": "Eastern Standard Time"
-    },
-    "ui_actions": [
-      "Send Text",
-      "Send Email",
-      "Send Form",
-      "Create Opportunity",
-      "Report Dnc",
-      "Report Duplicate",
-      "Back To List",
-      "Next Record"
-    ],
-    "lead_number": 4,
-    "scrape_timestamp": "2026-01-11 21:39:37"
-  },
-  {
-    "account_information": {
-      "account_name": "Penny Fernandez",
-      "record_type": "Business"
-    },
-    "contact_information": {
-      "mobile_phone": "(851)383-7684",
-      "contact_phone": "(851)383-7684"
-    },
-    "business_details": {
-      "industry": "Plumbing"
-    },
-    "opportunity_details": {
-      "most_recent_closed_lost_date": "12/06/2025",
-      "last_rep": "Taylor",
-      "loss_reason": "Went with competitor"
-    },
-    "financial_information": {
-      "monthly_gross_sales": "$77,808",
-      "annual_gross_sales": "$568,626"
+      "monthly_gross_sales": "$14,644",
+      "annual_gross_sales": "$159,967"
     },
     "location_information": {
       "state": "Oregon",
-      "local_time": "3.14AM PST",
+      "local_time": "2.13AM PST",
       "timezone": "Pacific Standard Time"
     },
     "ui_actions": [
@@ -193,7 +155,47 @@
       "Back To List",
       "Next Record"
     ],
+    "lead_number": 4,
+    "scrape_timestamp": "2026-01-12 14:06:26"
+  },
+  {
+    "account_information": {
+      "account_name": "Megan Brooks",
+      "record_type": "Business"
+    },
+    "contact_information": {
+      "business_phone": "(356) 873-4494",
+      "mobile_phone": "(479)863-8009",
+      "contact_phone": "(479)863-8009"
+    },
+    "business_details": {
+      "industry": "Marketing"
+    },
+    "opportunity_details": {
+      "most_recent_closed_lost_date": "03/10/2025",
+      "last_rep": "Johnson",
+      "loss_reason": "Decision postponed"
+    },
+    "financial_information": {
+      "monthly_gross_sales": "$37,019",
+      "annual_gross_sales": "$662,096"
+    },
+    "location_information": {
+      "state": "Florida",
+      "local_time": "5.42 PM EST",
+      "timezone": "Eastern Standard Time"
+    },
+    "ui_actions": [
+      "Send Text",
+      "Send Email",
+      "Send Form",
+      "Create Opportunity",
+      "Report Dnc",
+      "Report Duplicate",
+      "Back To List",
+      "Next Record"
+    ],
     "lead_number": 5,
-    "scrape_timestamp": "2026-01-11 21:39:53"
+    "scrape_timestamp": "2026-01-12 14:06:42"
   }
 ]
