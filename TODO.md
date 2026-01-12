@@ -36,3 +36,5 @@ Traceback (most recent call last):
 RuntimeError: Event loop is closed
 ```
 6. why we need the `scraped_content.txt` file when we are already saving the extracted data into a json file? can we skip creating that text file altogether?
+7. try if gpu can be used as this line stated: Using CPU. Note: This module is much faster with a GPU.
+8. i want a config.cfg file to store all the constants like url, num_leads, delay_seconds, output_json_file_name etc. so that i can easily change them without modifying the main code. plus there must be a way to define how many leads to scrape in the config file itself and enable gpu usage true/false.
