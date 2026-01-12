@@ -8,6 +8,10 @@ import json
 import re
 import time
 import configparser
+import tkinter as tk
+from tkinter import ttk, scrolledtext
+import threading
+import queue
 
 async def scrape_with_ocr(url, page=None, browser=None, reader=None, is_first_load=True, gpu_enabled=True):
     """
@@ -303,7 +307,7 @@ async def click_next_record(page):
         print(f"Error navigating to next record: {e}")
         return False
 
-async def scrape_multiple_leads(url, num_leads=5, delay_seconds=5, gpu_enabled=True):
+async def scrape_multiple_leads(url, num_leads=5, delay_seconds=5, gpu_enabled=True, progress_queue=None):
     """
     Scrape multiple leads with a delay between each scrape.
     
@@ -333,6 +337,8 @@ async def scrape_multiple_leads(url, num_leads=5, delay_seconds=5, gpu_enabled=T
         await page.wait_for_timeout(2000)
         
         for lead_num in range(1, num_leads + 1):
+            if progress_queue:
+                progress_queue.put(f"Starting lead {lead_num} of {num_leads}")
             print(f"\n{'='*60}")
             print(f"SCRAPING LEAD {lead_num} of {num_leads}")
             print(f"{'='*60}")
@@ -357,16 +363,22 @@ async def scrape_multiple_leads(url, num_leads=5, delay_seconds=5, gpu_enabled=T
             
             lead_total_time = time.time() - lead_start_time
             
+            if progress_queue:
+                progress_queue.put(f"Completed lead {lead_num} in {lead_total_time:.2f}s")
             print(f"\nLead {lead_num} completed in {lead_total_time:.2f}s (Scrape: {scraping_time:.2f}s, Parse: {parsing_time:.2f}s)")
             
             # Navigate to next record if not the last lead
             if lead_num < num_leads:
+                if progress_queue:
+                    progress_queue.put(f"Waiting {delay_seconds} seconds before next lead...")
                 print(f"\nWaiting {delay_seconds} seconds before next lead...")
                 await asyncio.sleep(delay_seconds)
                 
                 # Click next record button
                 success = await click_next_record(page)
                 if not success:
+                    if progress_queue:
+                        progress_queue.put(f"Warning: Could not navigate to next lead. Stopping at lead {lead_num}.")
                     print(f"\nWarning: Could not navigate to next lead. Stopping at lead {lead_num}.")
                     break
     
@@ -377,66 +389,134 @@ async def scrape_multiple_leads(url, num_leads=5, delay_seconds=5, gpu_enabled=T
         if p:
             await p.stop()
     
+    if progress_queue:
+        progress_queue.put(("DATA", all_leads_data))
+    
     return all_leads_data
 
+class ScrapingGUI:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("CRM Scrapper")
+        self.root.geometry("1000x700")
+        
+        # Progress queue
+        self.progress_queue = queue.Queue()
+        
+        # Create widgets
+        self.create_widgets()
+        
+        # Load config
+        self.load_config()
+        
+        # Poll the queue
+        self.root.after(100, self.check_queue)
+    
+    def create_widgets(self):
+        # Frame for controls
+        control_frame = ttk.Frame(self.root)
+        control_frame.pack(pady=10, padx=10, fill=tk.X)
+        
+        # Start button
+        self.start_btn = ttk.Button(control_frame, text="Start Scraping", command=self.start_scraping)
+        self.start_btn.pack(side=tk.LEFT, padx=5)
+        
+        # Progress bar
+        self.progress = ttk.Progressbar(control_frame, orient="horizontal", length=400, mode="determinate")
+        self.progress.pack(side=tk.LEFT, padx=5)
+        
+        # Log text
+        log_frame = ttk.LabelFrame(self.root, text="Progress Log")
+        log_frame.pack(pady=10, padx=10, fill=tk.BOTH, expand=True)
+        
+        self.log_text = scrolledtext.ScrolledText(log_frame, height=10)
+        self.log_text.pack(fill=tk.BOTH, expand=True)
+        
+        # Data table
+        data_frame = ttk.LabelFrame(self.root, text="Scraped Data")
+        data_frame.pack(pady=10, padx=10, fill=tk.BOTH, expand=True)
+        
+        # Treeview for table
+        columns = ("Lead #", "Account Name", "Contact Name", "Business Phone", "Mobile Phone", "Industry", "State")
+        self.tree = ttk.Treeview(data_frame, columns=columns, show="headings", height=10)
+        for col in columns:
+            self.tree.heading(col, text=col)
+            self.tree.column(col, width=120)
+        
+        scrollbar = ttk.Scrollbar(data_frame, orient=tk.VERTICAL, command=self.tree.yview)
+        self.tree.configure(yscroll=scrollbar.set)
+        self.tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+    
+    def load_config(self):
+        self.config = configparser.ConfigParser()
+        self.config.read('config.cfg')
+        self.num_leads = int(self.config['SCRAPER']['num_leads'])
+        self.url = self.config['SCRAPER']['url']
+        self.delay_seconds = int(self.config['SCRAPER']['delay_seconds'])
+        self.output_json_file = self.config['SCRAPER']['output_json_file']
+        self.gpu_enabled = self.config['SCRAPER'].getboolean('gpu_enabled')
+    
+    def start_scraping(self):
+        self.start_btn.config(state=tk.DISABLED)
+        self.progress["maximum"] = self.num_leads
+        self.progress["value"] = 0
+        self.log_text.delete(1.0, tk.END)
+        # Clear tree
+        for item in self.tree.get_children():
+            self.tree.delete(item)
+        
+        # Start scraping in thread
+        threading.Thread(target=self.run_scraping, daemon=True).start()
+    
+    def run_scraping(self):
+        try:
+            all_leads_data = asyncio.run(scrape_multiple_leads(
+                self.url, num_leads=self.num_leads, delay_seconds=self.delay_seconds, 
+                gpu_enabled=self.gpu_enabled, progress_queue=self.progress_queue
+            ))
+            # Save to file
+            with open(self.output_json_file, "w", encoding="utf-8") as f:
+                json.dump(all_leads_data, f, indent=2, ensure_ascii=False)
+            self.progress_queue.put("Scraping completed and data saved!")
+        except Exception as e:
+            self.progress_queue.put(f"Error: {str(e)}")
+    
+    def check_queue(self):
+        try:
+            while True:
+                msg = self.progress_queue.get_nowait()
+                if isinstance(msg, tuple) and msg[0] == "DATA":
+                    self.populate_table(msg[1])
+                else:
+                    self.log_text.insert(tk.END, msg + "\n")
+                    self.log_text.see(tk.END)
+                    if "Completed lead" in msg:
+                        self.progress["value"] += 1
+        except queue.Empty:
+            pass
+        self.root.after(100, self.check_queue)
+    
+    def populate_table(self, data):
+        for lead in data:
+            account_name = lead.get("account_information", {}).get("account_name", "N/A")
+            contact_name = lead.get("contact_information", {}).get("full_name", "N/A")
+            business_phone = lead.get("contact_information", {}).get("business_phone", "N/A")
+            mobile_phone = lead.get("contact_information", {}).get("mobile_phone", "N/A")
+            industry = lead.get("business_details", {}).get("industry", "N/A")
+            state = lead.get("location_information", {}).get("state", "N/A")
+            lead_num = lead.get("lead_number", "N/A")
+            
+            self.tree.insert("", tk.END, values=(lead_num, account_name, contact_name, business_phone, mobile_phone, industry, state))
+
 async def main():
-    # Load configuration
-    config = configparser.ConfigParser()
-    config.read('config.cfg')
-    
-    url = config['SCRAPER']['url']
-    num_leads = int(config['SCRAPER']['num_leads'])
-    delay_seconds = int(config['SCRAPER']['delay_seconds'])
-    output_json_file = config['SCRAPER']['output_json_file']
-    gpu_enabled = config['SCRAPER'].getboolean('gpu_enabled')
-    
-    print("Starting OCR-based web scraping...")
-    print("=" * 60)
-    
-    # Configuration
-    print(f"Configuration: Scraping {num_leads} leads with {delay_seconds}s delay between each")
-    print("=" * 60)
-    
-    # Start overall timer
-    overall_start_time = time.time()
-    
-    # Scrape multiple leads
-    all_leads_data = await scrape_multiple_leads(url, num_leads=num_leads, delay_seconds=delay_seconds, gpu_enabled=gpu_enabled)
-    
-    # Save all leads to JSON file
-    saving_start_time = time.time()
-    with open(output_json_file, "w", encoding="utf-8") as f:
-        json.dump(all_leads_data, f, indent=2, ensure_ascii=False)
-    saving_duration = time.time() - saving_start_time
-    
-    # Calculate and display timing information
-    overall_end_time = time.time()
-    total_duration = overall_end_time - overall_start_time
-    
-    print("\n" + "=" * 60)
-    print("SCRAPING SUMMARY")
-    print("=" * 60)
-    print(f"Total Leads Scraped: {len(all_leads_data)}")
-    print(f"Data saved to: {output_json_file}")
-    
-    print("\n" + "=" * 60)
-    print("PERFORMANCE METRICS")
-    print("=" * 60)
-    print(f"Total Time:           {total_duration:.2f} seconds")
-    print(f"Saving Time:          {saving_duration:.4f} seconds")
-    print(f"Average per Lead:     {total_duration/len(all_leads_data):.2f} seconds")
-    print(f"Delay Time (total):   {delay_seconds * (len(all_leads_data) - 1)} seconds")
-    print(f"Active Scraping Time: {total_duration - (delay_seconds * (len(all_leads_data) - 1)):.2f} seconds")
-    print("=" * 60)
-    
-    print("\n" + "=" * 60)
-    print("SCRAPED LEADS SUMMARY:")
-    print("=" * 60)
-    for i, lead in enumerate(all_leads_data, 1):
-        account_name = lead.get("account_information", {}).get("account_name", "N/A")
-        contact_name = lead.get("contact_information", {}).get("full_name", "N/A")
-        print(f"Lead {i}: {account_name} - {contact_name}")
-    print("=" * 60)
+    # For console mode, uncomment below
+    # url = "https://oceanofanything.github.io/SalesCRM/"
+    # print("Starting OCR-based web scraping...")
+    # ... (rest of console code)
+    pass
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    root = tk.Tk()
+    app = ScrapingGUI(root)
+    root.mainloop()
