@@ -1,29 +1,30 @@
 [
   {
     "account_information": {
-      "account_name": "Anne",
+      "account_name": "Tim Griffin",
       "record_type": "Business"
     },
     "contact_information": {
-      "business_phone": "(494)749-8528",
-      "mobile_phone": "(522)_988-6679",
-      "contact_phone": "(522)_988-6679"
+      "business_phone": "(879)433-9367",
+      "mobile_phone": "(488)-932-2737",
+      "contact_phone": "(488)-932-2737"
     },
     "business_details": {
-      "industry": "Home Services"
+      "industry": "Consulting"
     },
     "opportunity_details": {
-      "most_recent_closed_lost_date": "12/10/2025",
-      "last_rep": "Rodriguez"
+      "most_recent_closed_lost_date": "06/15/2025",
+      "last_rep": "Williams",
+      "loss_reason": "Not interested"
     },
     "financial_information": {
-      "monthly_gross_sales": "$57,872",
-      "annual_gross_sales": "$212,704"
+      "monthly_gross_sales": "$9,777",
+      "annual_gross_sales": "$808,212"
     },
     "location_information": {
-      "state": "Michigan",
-      "local_time": "7.58 AM EST",
-      "timezone": "Eastern Standard Time"
+      "state": "Arizona",
+      "local_time": "11.21 AM MST",
+      "timezone": "Mountain Standard Time"
     },
     "ui_actions": [
       "Send Text",
@@ -36,33 +37,34 @@
       "Next Record"
     ],
     "lead_number": 1,
-    "scrape_timestamp": "2026-01-11 20:05:47"
+    "scrape_timestamp": "2026-01-11 21:38:51"
   },
   {
     "account_information": {
-      "account_name": "Anne",
+      "account_name": "Tim Griffin",
       "record_type": "Business"
     },
     "contact_information": {
-      "business_phone": "(494)749-8528",
-      "mobile_phone": "(522)_988-6679",
-      "contact_phone": "(522)_988-6679"
+      "business_phone": "(879)433-9367",
+      "mobile_phone": "(488)-932-2737",
+      "contact_phone": "(488)-932-2737"
     },
     "business_details": {
-      "industry": "Home Services"
+      "industry": "Consulting"
     },
     "opportunity_details": {
-      "most_recent_closed_lost_date": "12/10/2025",
-      "last_rep": "Rodriguez"
+      "most_recent_closed_lost_date": "06/15/2025",
+      "last_rep": "Williams",
+      "loss_reason": "Not interested"
     },
     "financial_information": {
-      "monthly_gross_sales": "$57,872",
-      "annual_gross_sales": "$212,704"
+      "monthly_gross_sales": "$9,777",
+      "annual_gross_sales": "$808,212"
     },
     "location_information": {
-      "state": "Michigan",
-      "local_time": "7.58 AM EST",
-      "timezone": "Eastern Standard Time"
+      "state": "Arizona",
+      "local_time": "11.21 AM MST",
+      "timezone": "Mountain Standard Time"
     },
     "ui_actions": [
       "Send Text",
@@ -75,72 +77,33 @@
       "Next Record"
     ],
     "lead_number": 2,
-    "scrape_timestamp": "2026-01-11 20:06:04"
+    "scrape_timestamp": "2026-01-11 21:39:06"
   },
   {
     "account_information": {
-      "account_name": "Curtis Woods",
+      "account_name": "Rose Andrews",
       "record_type": "Business"
     },
     "contact_information": {
-      "business_phone": "(546) 577-8578",
-      "mobile_phone": "(200).245-5730",
-      "contact_phone": "(200).245-5730"
+      "business_phone": "(116) 190-1078",
+      "mobile_phone": "(993).278-3733",
+      "contact_phone": "(993).278-3733"
     },
     "business_details": {
-      "industry": "Healthcare"
+      "industry": "Plumbing"
     },
     "opportunity_details": {
-      "most_recent_closed_lost_date": "04/05/2025",
-      "last_rep": "Smith",
-      "loss_reason": "Price too high"
+      "most_recent_closed_lost_date": "02/27/2025",
+      "last_rep": "Williams",
+      "loss_reason": "Timing not right"
     },
     "financial_information": {
-      "monthly_gross_sales": "$24,298",
-      "annual_gross_sales": "$239,849"
+      "monthly_gross_sales": "$15,334",
+      "annual_gross_sales": "$271,928"
     },
     "location_information": {
-      "state": "Illinois",
-      "local_time": "2.28AM CST",
-      "timezone": "Central Standard Time"
-    },
-    "ui_actions": [
-      "Send Text",
-      "Send Email",
-      "Send Form",
-      "Create Opportunity",
-      "Report Dnc",
-      "Report Duplicate",
-      "Back To List",
-      "Next Record"
-    ],
-    "lead_number": 3,
-    "scrape_timestamp": "2026-01-11 20:06:20"
-  },
-  {
-    "account_information": {
-      "account_name": "Tommy Mitchell",
-      "record_type": "Business"
-    },
-    "contact_information": {
-      "mobile_phone": "(523)-503-5545",
-      "contact_phone": "(523)-503-5545"
-    },
-    "business_details": {
-      "industry": "Home Services"
-    },
-    "opportunity_details": {
-      "most_recent_closed_lost_date": "12/10/2025",
-      "last_rep": "Brown",
-      "loss_reason": "Company closed"
-    },
-    "financial_information": {
-      "monthly_gross_sales": "$40,967",
-      "annual_gross_sales": "$374,681"
-    },
-    "location_information": {
-      "state": "California",
-      "local_time": "6.35 AM PST",
+      "state": "Oregon",
+      "local_time": "8.17 PM PST",
       "timezone": "Pacific Standard Time"
     },
     "ui_actions": [
@@ -153,34 +116,71 @@
       "Back To List",
       "Next Record"
     ],
-    "lead_number": 4,
-    "scrape_timestamp": "2026-01-11 20:06:36"
+    "lead_number": 3,
+    "scrape_timestamp": "2026-01-11 21:39:22"
   },
   {
     "account_information": {
-      "account_name": "Derek Little",
+      "account_name": "Nellie Clark",
       "record_type": "Business"
     },
     "contact_information": {
-      "business_phone": "(209).494-3282",
-      "mobile_phone": "(509).244-7409",
-      "contact_phone": "(509).244-7409"
+      "mobile_phone": "(327)_127-6776",
+      "contact_phone": "(327)_127-6776"
     },
     "business_details": {
-      "industry": "Real Estate"
+      "industry": "Retail"
     },
     "opportunity_details": {
-      "most_recent_closed_lost_date": "07/14/2025",
-      "last_rep": "Jones",
-      "loss_reason": "Budget constraints"
+      "most_recent_closed_lost_date": "07/24/2025",
+      "last_rep": "Williams"
     },
     "financial_information": {
-      "monthly_gross_sales": "$31,400",
-      "annual_gross_sales": "$822,507"
+      "monthly_gross_sales": "$10,690",
+      "annual_gross_sales": "$787,467"
     },
     "location_information": {
-      "state": "California",
-      "local_time": "7.50 PM PST",
+      "state": "Ohio",
+      "local_time": "4.10 PM EST",
+      "timezone": "Eastern Standard Time"
+    },
+    "ui_actions": [
+      "Send Text",
+      "Send Email",
+      "Send Form",
+      "Create Opportunity",
+      "Report Dnc",
+      "Report Duplicate",
+      "Back To List",
+      "Next Record"
+    ],
+    "lead_number": 4,
+    "scrape_timestamp": "2026-01-11 21:39:37"
+  },
+  {
+    "account_information": {
+      "account_name": "Penny Fernandez",
+      "record_type": "Business"
+    },
+    "contact_information": {
+      "mobile_phone": "(851)383-7684",
+      "contact_phone": "(851)383-7684"
+    },
+    "business_details": {
+      "industry": "Plumbing"
+    },
+    "opportunity_details": {
+      "most_recent_closed_lost_date": "12/06/2025",
+      "last_rep": "Taylor",
+      "loss_reason": "Went with competitor"
+    },
+    "financial_information": {
+      "monthly_gross_sales": "$77,808",
+      "annual_gross_sales": "$568,626"
+    },
+    "location_information": {
+      "state": "Oregon",
+      "local_time": "3.14AM PST",
       "timezone": "Pacific Standard Time"
     },
     "ui_actions": [
@@ -194,6 +194,6 @@
       "Next Record"
     ],
     "lead_number": 5,
-    "scrape_timestamp": "2026-01-11 20:06:52"
+    "scrape_timestamp": "2026-01-11 21:39:53"
   }
 ]
