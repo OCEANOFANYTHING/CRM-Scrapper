@@ -1,3 +1,4 @@
 playwright==1.41.1
 pytesseract==0.3.10
 Pillow==10.2.0
+easyocr
