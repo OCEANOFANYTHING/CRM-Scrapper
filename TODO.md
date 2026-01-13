@@ -39,4 +39,4 @@ RuntimeError: Event loop is closed
 7. try if gpu can be used as this line stated: Using CPU. Note: This module is much faster with a GPU.
 8. i want a config.cfg file to store all the constants like url, num_leads, delay_seconds, output_json_file_name etc. so that i can easily change them without modifying the main code. plus there must be a way to define how many leads to scrape in the config file itself and enable gpu usage true/false.
 9. make a .gitignore for this software
-10. i want a minimal ui to view the scrapping progress and view the scraped data in a table format.
+10. I want a minimal ui to view the scrapping progress and view the scraped data in a table format. the ui must have a start button to start the scrapping process and a stop button to stop it midway. also a status bar to show current lead being scrapped and time taken so far. finally a table to show the scraped data with columns for each key in the json file.
